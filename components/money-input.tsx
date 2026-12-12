@@ -12,7 +12,7 @@ function formatTyping(text: string): string {
 
 /** Kotak nominal dengan titik ribuan otomatis. Baca nilainya dengan parseRpInput(). */
 export function MoneyInput({ initial, onSen, className, ...props }: Omit<ComponentProps<"input">, "value" | "onChange" | "type"> & { initial?: number | null; onSen?: (sen: number | null) => void }) {
-  const [text, setText] = useState(initial ? formatNumber(initial) : "");
+  const [text, setText] = useState(initial ? formatNumber(initial, { exact: true }) : "");
   return (
     <div className="relative">
       <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-muted">Rp</span>

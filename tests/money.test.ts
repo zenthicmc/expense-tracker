@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDays, addMonths, isValidDate, monthRange, periodOf, periodRange, todayJakarta } from "../lib/dates";
-import { formatRp, parseRpInput, senToDb, toSen } from "../lib/money";
+import { formatNumber, formatRp, parseRpInput, senToDb, toSen } from "../lib/money";
 
 describe("uang", () => {
   it("bolak-balik tanpa kehilangan sen", () => {
@@ -9,7 +9,10 @@ describe("uang", () => {
   });
   it("format Rupiah", () => {
     expect(formatRp(125000000)).toBe("Rp 1.250.000");
-    expect(formatRp(-123456)).toBe("−Rp 1.234,56");
+    expect(formatRp(-123456)).toBe("−Rp 1.235");
+    expect(formatRp(-123449)).toBe("−Rp 1.234");
+    expect(formatRp(-40)).toBe("Rp 0");
+    expect(formatNumber(123456, { exact: true })).toBe("1.234,56");
     expect(formatRp(100, { plus: true })).toBe("+Rp 1");
   });
   it("membaca masukan pengguna", () => {

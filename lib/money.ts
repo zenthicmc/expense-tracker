@@ -22,17 +22,22 @@ export function senToDb(sen: number): string {
   return `${sen < 0 ? "-" : ""}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, "0")}`;
 }
 
-/** Angka bergaya Indonesia tanpa "Rp". Sen hanya ditulis bila ada. */
-export function formatNumber(sen: number): string {
+/**
+ * Angka bergaya Indonesia tanpa "Rp", dibulatkan ke Rupiah terdekat supaya ringkas.
+ * `exact` menulis sen bila ada (dipakai kotak isian agar nilai tidak berubah saat disunting).
+ */
+export function formatNumber(sen: number, { exact = false } = {}): string {
   const abs = Math.abs(sen);
-  const whole = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+$)/g, ".");
-  const cents = abs % 100;
+  const rupiah = exact ? Math.floor(abs / 100) : Math.round(abs / 100);
+  const whole = String(rupiah).replace(/\B(?=(\d{3})+$)/g, ".");
+  const cents = exact ? abs % 100 : 0;
   return cents ? `${whole},${String(cents).padStart(2, "0")}` : whole;
 }
 
 /** 125000000 -> "Rp 1.250.000"; minus memakai tanda minus sejati. */
 export function formatRp(sen: number, { plus = false } = {}): string {
-  const sign = sen < 0 ? "−" : plus && sen > 0 ? "+" : "";
+  const shown = Math.round(Math.abs(sen) / 100);
+  const sign = !shown ? "" : sen < 0 ? "−" : plus && sen > 0 ? "+" : "";
   return `${sign}Rp ${formatNumber(sen)}`;
 }
 
